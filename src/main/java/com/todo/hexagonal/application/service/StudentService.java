@@ -1,4 +1,4 @@
-package com.todo.hexagonal.application.servece;
+package com.todo.hexagonal.application.service;
 
 
 import java.util.List;
@@ -30,8 +30,8 @@ public class StudentService implements IStudentServicePort  {
     }
 
     @Override
-    public Student update(Student entity) {
-        return this.studentPersistencePort.read(null)
+    public Student update(Long id, Student entity) {
+        return this.studentPersistencePort.read(id)
             .map(existingStudent -> {
                 // Assuming the entity has an ID field that is used to identify it
                 if (!existingStudent.getId().equals(entity.getId())) {

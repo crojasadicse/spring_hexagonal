@@ -1,0 +1,40 @@
+### Obtener todos los estudiantes
+GET http://localhost:8080/students/v1/api
+Content-Type: application/json
+
+###
+
+### Obtener estudiante por ID
+GET http://localhost:8080/students/v1/api/2
+Content-Type: application/json
+
+###
+
+### Crear estudiante
+POST http://localhost:8080/students/v1/api
+Content-Type: application/json
+
+{
+  "name": "Juan 2",
+  "lastname": "Pérez",
+  "address": "Calle Falsa 123",
+  "email": "juan.perez@example.com"
+}
+
+###
+
+### Actualizar estudiante
+PUT http://localhost:8080/students/v1/api/1
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "edad": 23
+}
+
+###
+
+### Eliminar estudiante
+DELETE http://localhost:8080/students/v1/api/1
+Content-Type: application/json

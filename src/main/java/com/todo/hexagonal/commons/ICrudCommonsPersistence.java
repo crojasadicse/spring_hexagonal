@@ -1,4 +1,4 @@
-package com.todo.hexagonal.commos;
+package com.todo.hexagonal.commons;
 
 import java.util.Optional;
 

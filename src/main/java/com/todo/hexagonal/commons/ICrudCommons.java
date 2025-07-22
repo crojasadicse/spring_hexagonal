@@ -1,4 +1,4 @@
-package com.todo.hexagonal.commos;
+package com.todo.hexagonal.commons;
 
 
 
@@ -8,7 +8,7 @@ public interface ICrudCommons<T, ID> {
 
     T read(ID id);
 
-    T update(T entity);
+    T update(ID id,T entity);
 
     void delete(ID id);
 

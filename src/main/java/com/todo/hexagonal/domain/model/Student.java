@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Student {
 
-    private String id;
+    private Long id;
     private String name;
     private String lastname;
     private String address;

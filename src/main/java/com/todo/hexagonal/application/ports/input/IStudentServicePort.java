@@ -2,7 +2,7 @@ package com.todo.hexagonal.application.ports.input;
 
 import java.util.List;
 
-import com.todo.hexagonal.commos.ICrudCommons;
+import com.todo.hexagonal.commons.ICrudCommons;
 import com.todo.hexagonal.domain.model.Student;
 
 public interface IStudentServicePort extends ICrudCommons<Student, Long> {
