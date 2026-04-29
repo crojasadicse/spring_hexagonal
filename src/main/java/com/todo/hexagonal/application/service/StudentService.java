@@ -4,20 +4,24 @@ package com.todo.hexagonal.application.service;
 import java.util.List;
 
 import org.springframework.beans.BeanUtils;
-import org.springframework.stereotype.Service;
+
 
 import com.todo.hexagonal.application.ports.input.IStudentServicePort;
 import com.todo.hexagonal.application.ports.output.IStudentPersistencePort;
 import com.todo.hexagonal.domain.model.Student;
 
 
-import lombok.RequiredArgsConstructor;
 
-@Service
-@RequiredArgsConstructor
+
+
+
 public class StudentService implements IStudentServicePort  {
 
     private final IStudentPersistencePort studentPersistencePort;
+
+    public StudentService(IStudentPersistencePort studentPersistencePort) {
+        this.studentPersistencePort = studentPersistencePort;
+    }
 
     @Override
     public Student save(Student entity) {
