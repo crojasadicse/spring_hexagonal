@@ -3,7 +3,7 @@ package com.todo.hexagonal.application.service;
 
 import java.util.List;
 
-import org.springframework.beans.BeanUtils;
+
 
 
 import com.todo.hexagonal.application.ports.input.IStudentServicePort;
@@ -35,16 +35,17 @@ public class StudentService implements IStudentServicePort  {
 
     @Override
     public Student update(Long id, Student entity) {
-        return this.studentPersistencePort.read(id)
-            .map(existingStudent -> {
-                // Assuming the entity has an ID field that is used to identify it
-                if (!existingStudent.getId().equals(entity.getId())) {
-                    throw new RuntimeException("Student ID mismatch");
-                }
-            BeanUtils.copyProperties(entity, existingStudent, "id");
-                return studentPersistencePort.save(existingStudent);
-            })
-            .orElseThrow(() -> new RuntimeException("Student not found with id: " + entity.getId()));
+        return null;
+        // return this.studentPersistencePort.read(id)
+        //     .map(existingStudent -> {
+        //         // Assuming the entity has an ID field that is used to identify it
+        //         if (!existingStudent.getId().equals(entity.getId())) {
+        //             throw new RuntimeException("Student ID mismatch");
+        //         }
+        //     BeanUtils.copyProperties(entity, existingStudent, "id");
+        //         return studentPersistencePort.save(existingStudent);
+        //     })
+        //     .orElseThrow(() -> new RuntimeException("Student not found with id: " + entity.getId()));
     }
 
     @Override

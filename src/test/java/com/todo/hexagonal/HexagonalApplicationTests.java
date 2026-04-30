@@ -1,9 +1,11 @@
 package com.todo.hexagonal;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+
+import io.quarkus.test.junit.QuarkusIntegrationTest;
+
+@QuarkusIntegrationTest
 class HexagonalApplicationTests {
 
 	@Test
