@@ -2,13 +2,15 @@ package com.todo.hexagonal.infrastructure.adapters.output.persistence.mappers;
 
 import java.util.List;
 
-import org.springframework.stereotype.Component;
+
 
 import com.todo.hexagonal.domain.model.Student;
 import com.todo.hexagonal.infrastructure.adapters.output.persistence.entities.StudentEntity;
 
+import jakarta.enterprise.context.ApplicationScoped;
 
-@Component
+
+@ApplicationScoped
 public class StudentPersistenceMapper {
 
     public StudentEntity toEntity(Student student) {

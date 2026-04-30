@@ -1,7 +1,5 @@
 package com.todo.hexagonal.infrastructure.adapters.input.rest;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 import com.todo.hexagonal.application.ports.input.IStudentServicePort;
 import com.todo.hexagonal.domain.model.Student;
@@ -9,57 +7,64 @@ import com.todo.hexagonal.infrastructure.adapters.input.dto.StudentRequestDto;
 import com.todo.hexagonal.infrastructure.adapters.input.dto.StudentResponseDto;
 import com.todo.hexagonal.infrastructure.adapters.input.mappers.StudentMapperDto;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 
 
 
-@RestController
-@RequestMapping("/students")
+
+@ApplicationScoped
+@Path("/students")
 @RequiredArgsConstructor
 public class StudentRestAdapter {
 
     private final IStudentServicePort studentServicePort;
     private final StudentMapperDto studentMapperDto;
 
-    @GetMapping("/v1/api")
+    @GET
+    @Path("/v1/api")
     public List<StudentResponseDto> findAll() {
         return studentMapperDto.toResponseDtoList(studentServicePort.findAll());
     }
     
-    @GetMapping("/v1/api/{id}")
-    public StudentResponseDto findById(@PathVariable Long id) {
+    @GET
+    @Path("/v1/api/{id}")
+    public StudentResponseDto findById(@PathParam("id") Long id) {
         return studentMapperDto.toResponseDto(studentServicePort.read(id));
     }
 
-    @PostMapping("/v1/api")
-    public ResponseEntity<StudentResponseDto> save(@RequestBody StudentRequestDto studentRequestDto) {
+    @POST
+    @Path("/v1/api")
+    public Response save(StudentRequestDto studentRequestDto) {
         Student student = studentMapperDto.toDomain(studentRequestDto);
         // return ResponseEntity.status(HttpStatus.CREATED)
         //         .body(studentMapperDto.toResponseDto(studentServicePort.save(student)));
 
-        return new ResponseEntity<>(studentMapperDto.toResponseDto(studentServicePort.save(student)), HttpStatus.CREATED);
+        return Response.status(Response.Status.CREATED)
+                .entity(studentMapperDto.toResponseDto(studentServicePort.save(student)))
+                .build();
     }
 
-    @PutMapping("/v1/api/{id}")
-    public StudentResponseDto update(@PathVariable Long id, @RequestBody StudentRequestDto studentRequestDto) {
+    @PUT
+    @Path("/v1/api/{id}")
+    public Response update(@PathParam("id") Long id, StudentRequestDto studentRequestDto) {
         Student student = studentMapperDto.toDomain(studentRequestDto);
-        return studentMapperDto.toResponseDto(studentServicePort.update(id,student));
+        return Response.ok(studentMapperDto.toResponseDto(studentServicePort.update(id,student))).build();
     }
 
-    @DeleteMapping("/v1/api/{id}")
-    public void delete(@PathVariable Long id) {
+    @DELETE
+    @Path("/v1/api/{id}")
+    public void delete(@PathParam("id") Long id) {
         studentServicePort.delete(id);
     }
 

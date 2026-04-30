@@ -1,11 +1,13 @@
 package com.todo.hexagonal.infrastructure.adapters.output.persistence.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+
 
 import com.todo.hexagonal.infrastructure.adapters.output.persistence.entities.StudentEntity;
 
-public interface IStudentRepository  extends JpaRepository<StudentEntity, Long> {
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 
-    // Additional query methods can be defined here if needed
+// public interface StudentRepository extends PanacheRepositoryBase<StudentEntity, Long> {
 
-}
+//     // Additional query methods can be defined here if needed
+
+// }

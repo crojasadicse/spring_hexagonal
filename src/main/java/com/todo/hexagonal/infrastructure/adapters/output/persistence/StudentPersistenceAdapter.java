@@ -3,33 +3,50 @@ package com.todo.hexagonal.infrastructure.adapters.output.persistence;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Component;
+
 
 import com.todo.hexagonal.application.ports.output.IStudentPersistencePort;
 import com.todo.hexagonal.domain.model.Student;
 import com.todo.hexagonal.infrastructure.adapters.output.persistence.mappers.StudentPersistenceMapper;
-import com.todo.hexagonal.infrastructure.adapters.output.persistence.repository.IStudentRepository;
+import com.todo.hexagonal.infrastructure.adapters.output.persistence.entities.StudentEntity;
+import com.todo.hexagonal.infrastructure.adapters.output.persistence.repository.StudentRepository;
 
-import lombok.RequiredArgsConstructor;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.transaction.Transactional;
 
-@Component
-@RequiredArgsConstructor
+
+@ApplicationScoped
+@Named("studentPersistenceAdapter")
+@Transactional
 public class StudentPersistenceAdapter implements IStudentPersistencePort {
 
-    private final IStudentRepository studentRepository;
+    private final StudentRepository studentRepository;
     private final StudentPersistenceMapper studentMapper;
+
+    @Inject
+    public StudentPersistenceAdapter(StudentRepository studentRepository, StudentPersistenceMapper studentMapper) {
+        this.studentRepository = studentRepository;
+        this.studentMapper = studentMapper;
+    }
     
 
     @Override
     public Student save(Student entity) {
-        return studentMapper.toStudent(
-                studentRepository.save(studentMapper.toEntity(entity)));
+
+        StudentEntity studentEntity = studentMapper.toEntity(entity);
+        studentRepository.persist(studentEntity);
+        studentRepository.flush();
+        return studentMapper.toStudent(studentEntity);
     }
 
     @Override
     public Optional<Student> read(Long id) {
-            return studentRepository.findById(id)
+
+            return Optional.ofNullable(studentRepository.findById(id))
                     .map(studentMapper::toStudent); 
+
     }
 
     @Override

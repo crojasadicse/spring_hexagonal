@@ -3,13 +3,14 @@ package com.todo.hexagonal.infrastructure.adapters.input.mappers;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Component;
 
 import com.todo.hexagonal.domain.model.Student;
 import com.todo.hexagonal.infrastructure.adapters.input.dto.StudentRequestDto;
 import com.todo.hexagonal.infrastructure.adapters.input.dto.StudentResponseDto;
 
-@Component
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
 public class StudentMapperDto {
 
     public Student toDomain(StudentRequestDto studentRequestDto) {
